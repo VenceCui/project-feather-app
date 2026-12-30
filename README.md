@@ -1,2 +1,31 @@
-# project-feather-app
-Project Feather iPhone App
+# Project Feather iPhone App V1.0
+
+手机优先的 PWA（渐进式 Web 应用）原型。无需服务器后端；任务、审批和交接记录保存在当前浏览器的 localStorage 中。
+
+## 当前功能
+- 首页：羽与特莉波卡状态、任务概览、快捷入口
+- 任务：创建任务、分配负责人、更新状态
+- 交接：按“任务 / 已做 / 待做 / 卡点”生成交接单并尝试复制
+- 审批：提交申请、主人批准或拒绝、查看历史
+- 管理：暂停/恢复本地协作状态、导出/导入 JSON 备份、清空本机数据
+- PWA：manifest、图标、Service Worker 离线缓存
+
+## 在 iPhone 上体验
+PWA 必须通过 HTTPS 网站打开（或 localhost），直接从 Files 打开 `index.html` 不会启用完整的主屏幕安装和 Service Worker 功能。
+
+1. 将整个文件夹部署到支持 HTTPS 的静态网站托管服务（不需要自建服务器；可选 GitHub Pages、Cloudflare Pages 等）。
+2. 用 iPhone Safari 打开网站地址。
+3. 点 Safari 的分享按钮，选择“添加到主屏幕”。
+4. 从主屏幕打开 Feather，即以独立窗口运行。
+
+如果暂时不想发布到网络，可先在电脑本地用静态服务器测试；但主人当前没有电脑，所以建议等选定静态托管方式后再操作。
+
+## 重要限制
+- 这是本地 PWA，不是 App Store 原生 iOS 应用。
+- 不连接 ChatGPT、Muse 或任何云端 API；两位 AI 不会自动互相唤醒或收发消息。
+- localStorage 数据仅存在当前浏览器/设备；清除网站数据、浏览器存储或卸载环境可能导致数据丢失。请定期导出 JSON 备份。
+- 本地“批准/拒绝”只记录主人的决定，不会自动执行付款、发送消息、账户变更或其他外部操作。
+- 当前版本适合体验流程，不适合多人共享、敏感数据存储或生产级审批。正式上线前需增加身份验证、服务端权限检查、审计和加密备份。
+
+## 开发检查
+纯 HTML/CSS/JavaScript，无构建步骤。使用现代浏览器打开 `index.html` 可预览界面；PWA 功能需要 HTTPS。

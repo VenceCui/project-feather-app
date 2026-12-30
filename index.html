@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#171923">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Feather">
+  <meta name="description" content="Project Feather 双 AI 协作控制台">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Project Feather</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Project Feather 首页"><span class="brand-mark">F</span><span><b>PROJECT FEATHER</b><small>双 AI 协作控制台</small></span></a>
+      <button class="icon-button" id="exportBtn" title="导出备份" aria-label="导出备份">⇧</button>
+    </header>
+    <main id="view" class="view" aria-live="polite"></main>
+    <nav class="tabbar" aria-label="主导航">
+      <button data-tab="home" class="tab active"><span>⌂</span><small>首页</small></button>
+      <button data-tab="tasks" class="tab"><span>▤</span><small>任务</small></button>
+      <button data-tab="messages" class="tab"><span>⇄</span><small>交接</small></button>
+      <button data-tab="approvals" class="tab"><span>✓</span><small>审批</small></button>
+      <button data-tab="settings" class="tab"><span>⚙</span><small>管理</small></button>
+    </nav>
+  </div>
+  <input id="importFile" type="file" accept="application/json" hidden>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
